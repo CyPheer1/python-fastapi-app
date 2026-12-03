@@ -1,6 +1,11 @@
 terraform {
   required_version = ">= 1.9.0"
 
+  backend "kubernetes" {
+    secret_suffix = "fastapi-state"
+    config_path   = "~/.kube/config"
+  }
+
   required_providers {
     kubernetes = {
       source  = "hashicorp/kubernetes"
@@ -8,7 +13,6 @@ terraform {
     }
   }
 }
-
 provider "kubernetes" {
   config_path    = "~/.kube/config"
   config_context = "medordi-dev/api-rm2-thpm-p1-openshiftapps-com:6443/medordi"
