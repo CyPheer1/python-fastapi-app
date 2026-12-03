@@ -137,4 +137,4 @@ jobs:
           curl -f http://localhost:8080/docs || (cat /tmp/port-forward.log && echo "Échec du Smoke Test" && exit 1)
       - name: Afficher l'URL publique
         run: |
-          echo "Application : http://$(kubectl get route fastapi-route -n "$OPENSHIFT_NAMESPACE" -o jsonpath='{.spec.host}')"
+          echo "Application : https://$(kubectl get route fastapi-route -n "$OPENSHIFT_NAMESPACE" -o jsonpath='{.spec.host}')"
