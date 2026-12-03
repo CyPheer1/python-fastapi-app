@@ -11,7 +11,7 @@ terraform {
 
 provider "kubernetes" {
   config_path    = "~/.kube/config"
-  config_context = "TON_CONTEXTE_OPENSHIFT"
+  config_context = "medordi-dev/api-rm2-thpm-p1-openshiftapps-com:6443/medordi"
   insecure       = true
 }
 
