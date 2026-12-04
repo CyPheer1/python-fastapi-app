@@ -16,3 +16,7 @@ def root():
 @app.get("/health")
 def health():
     return {"ok": True}
+
+@app.get("/medicine")
+def medicine():
+    return {"ok": False}
